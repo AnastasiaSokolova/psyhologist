@@ -1,6 +1,7 @@
 // Texts for both languages (from 'Yana Nikolenko.dc.html').
 export const T = {
 ua: {
+  title: 'Яна Ніколенко — психологиня, психотерапевтка, сексологиня онлайн', // same as <title> in index.html
   book: 'Записатися', close: 'Закрити',
   nav: ['Про мене','З чим працюю','Підхід','Вартість','Як розпочати','Запитання','Блог','Контакти'],
   hero: { name: 'Яна Ніколенко', tag: 'Простір, де можна почути себе', roles: 'Психологиня · психотерапевтка · сексологиня', sub: 'Допомагаю почути себе, віднайти внутрішню опору та будувати щирі стосунки із собою й іншими.', cta1: 'Записатися на консультацію', cta2: 'Дізнатися більше', meta: 'онлайн · українською та англійською' },
@@ -63,6 +64,7 @@ ua: {
   ft: { name: 'Яна Ніколенко', dis: 'Сайт не замінює екстрену допомогу. Якщо ви в кризі, зверніться до місцевої служби екстреної допомоги.' }
 },
 en: {
+  title: 'Yana Nikolenko — psychologist, psychotherapist, sexologist online', // same as <title> in en/index.html
   book: 'Book', close: 'Close',
   nav: ['About','How I help','Approach','Fees','Getting started','FAQ','Blog','Contact'],
   hero: { name: 'Yana Nikolenko', tag: 'A space to hear yourself', roles: 'Psychologist · psychotherapist · sexologist', sub: 'I help you hear yourself, find inner support and build sincere relationships with yourself and others.', cta1: 'Book a consultation', cta2: 'Learn more', meta: 'online · in Ukrainian and English' },

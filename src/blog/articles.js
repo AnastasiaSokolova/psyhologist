@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { sanityFetch, urlFor, ARTICLES_QUERY, ARTICLE_QUERY } from './sanity';
+import { FALLBACK_META } from './shared';
 import { T } from '../i18n';
 import { POST_IMG } from '../data';
 
@@ -9,19 +10,10 @@ export const CATEGORIES = ['Стосунки', 'Сексуальність', 'Я
 /** Site language ('ua' | 'en') → Sanity `language` field ('uk' | 'en'). */
 const cmsLang = (lang) => (lang === 'ua' ? 'uk' : 'en');
 
-/**
- * Articles that were on the site before the CMS. Shown for a language until it has at least one
- * published article in Sanity. Texts come from i18n.js (`jr.posts`), same order as below.
- */
-const FALLBACK_META = [
-  { slug: 'same-people', date: '2026-10-12' },
-  { slug: 'desire', date: '2026-09-28' },
-  { slug: 'first-session', date: '2026-09-09' },
-];
-
 const fallbackArticles = (lang) =>
   T[lang].jr.posts.map(([cat, title, excerpt], i) => ({
     slug: FALLBACK_META[i].slug,
+    lang,
     date: FALLBACK_META[i].date,
     cat,
     title,
@@ -34,6 +26,7 @@ const fallbackArticles = (lang) =>
 
 const fromCms = (a) => ({
   slug: a.slug,
+  lang: a.language === 'en' ? 'en' : 'ua',
   date: a.publishedAt,
   cat: CATEGORIES.indexOf(a.category) + 1,
   title: a.title,

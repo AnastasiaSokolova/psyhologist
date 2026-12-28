@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useSite } from '../context';
 import { useArticles, formatDate } from '../blog/articles';
-import { articleHref, markOpenedFromList } from '../blog/route';
+import { openArticle } from '../blog/route';
+import { articlePath } from '../blog/shared';
 
 export default function Journal() {
   const { t, lang } = useSite();
@@ -10,6 +11,13 @@ export default function Journal() {
   const { loading, articles } = useArticles(lang);
 
   const posts = articles.filter((p) => filter === 0 || p.cat === filter);
+
+  // A plain click opens the article in place; a new tab works as for any link.
+  const onOpen = (e, slug) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openArticle(slug, lang);
+  };
 
   return (
     <section id="journal" data-bg="#FAF6F0" className="journal">
@@ -27,7 +35,7 @@ export default function Journal() {
 
         <div className="journal__posts bleed">
           {posts.map((p) => (
-            <a key={p.slug} href={articleHref(p.slug)} onClick={markOpenedFromList} className="post">
+            <a key={p.slug} href={articlePath(p.slug, lang)} onClick={(e) => onOpen(e, p.slug)} className="post">
               <div className="post__cover">
                 {p.cover && <img src={p.cover} alt={p.alt} loading="lazy" decoding="async" className="post__img" />}
                 {p.cat > 0 && <span className="post__cat">{jr.filters[p.cat]}</span>}

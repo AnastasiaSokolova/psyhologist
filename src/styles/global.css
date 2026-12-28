@@ -241,7 +241,7 @@ img { max-width: 100%; }
 .header__nav a:hover { opacity: 1; }
 .header__right { display: flex; align-items: center; gap: 12px; }
 .lang { display: flex; align-items: center; gap: 4px; font-size: 12px; letter-spacing: .12em; font-weight: 500; }
-.lang button {
+.lang a {
   background: none;
   border: 0;
   padding: 6px 4px;
@@ -251,7 +251,7 @@ img { max-width: 100%; }
   cursor: pointer;
   opacity: .5;
 }
-.lang button.is-active { opacity: 1; }
+.lang a.is-active { opacity: 1; }
 .lang span { opacity: .4; }
 .burger {
   width: 40px;
@@ -1383,7 +1383,7 @@ img { max-width: 100%; }
 }
 
 /* ==========================================================================
-   Article page (#/blog/<slug>) — full-screen layer over the page
+   Article page (/blog/<slug>/) — full-screen layer over the page
    ========================================================================== */
 .article {
   position: fixed;

@@ -1,7 +1,8 @@
 import { useSite } from '../context';
+import LangSwitch from './LangSwitch';
 
 export default function Header({ dark, onOpenMenu }) {
-  const { t, lang, setLang, nav, book } = useSite();
+  const { t, nav, book } = useSite();
 
   const goTop = (e) => {
     e.preventDefault();
@@ -22,11 +23,7 @@ export default function Header({ dark, onOpenMenu }) {
         </nav>
 
         <div className="header__right">
-          <div className="lang">
-            <button onClick={() => setLang('ua')} className={lang === 'ua' ? 'is-active' : ''}>UA</button>
-            <span>/</span>
-            <button onClick={() => setLang('en')} className={lang === 'en' ? 'is-active' : ''}>EN</button>
-          </div>
+          <LangSwitch />
           <button className="btn btn--sm" onClick={book}>{t.book}</button>
           <button className="burger" onClick={onOpenMenu} aria-label="menu">
             <span />

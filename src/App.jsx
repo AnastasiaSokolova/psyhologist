@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { T } from './i18n';
 import { MOBILE_MAX, NAV_IDS, pad } from './data';
 import { SiteContext } from './context';
@@ -23,12 +23,13 @@ import Contacts from './components/Contacts';
 import Footer from './components/Footer';
 import StickyCta from './components/StickyCta';
 import { useArticleSlug } from './blog/route';
+import { useLang } from './langRoute';
 
 // Article pages (and the rich-text renderer) load only when someone opens an article.
 const ArticlePage = lazy(() => import('./components/ArticlePage'));
 
 export default function App() {
-  const [lang, setLangState] = useState('ua');
+  const [lang, setLang] = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
   // Booking form in the contacts section: `focusTick` bumps each time something asks to open it.
   const [form, setForm] = useState({ open: false, focusTick: 0, focusDelay: 0 });
@@ -43,10 +44,10 @@ export default function App() {
 
   const t = T[lang];
 
-  const setLang = useCallback((l) => {
-    setLangState(l);
-    document.documentElement.lang = l === 'ua' ? 'uk' : 'en';
-  }, []);
+  // An open article sets its own title (ArticlePage).
+  useEffect(() => {
+    if (!articleSlug) document.title = t.title;
+  }, [t, articleSlug]);
 
   const goTo = useCallback((id) => {
     setMenuOpen(false);
